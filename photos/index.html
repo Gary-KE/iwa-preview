@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IWA — Character in Every Thread</title>
+<meta name="description" content="IWA is premium Kenyan streetwear: hoodies, tees, jackets and accessories. Free shipping across Kenya, pay with M-PESA.">
+<meta name="theme-color" content="#F4F1ED">
+<link rel="icon" href="img/emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, quiet luxury streetwear — black garments, warm light, bronze.
+   IDEA: the garment rack — every section is a rail of real pieces you can take off and buy.
+   PICTURE: the brand's own product photography, large, square-cornered.
+   COLOUR+TYPE: warm off-white ground, near-black ink, one bronze accent; Source Serif 4 display + Inter text.
+   LAYOUT: one 1280px grid, edge-to-edge bands, phone layout composed on its own with a bottom tab bar. */
+:root{color-scheme:light;
+--ground:#F4F1ED;--paper:#FFFFFF;--tone:#ECE8E3;--tone2:#E2DDD6;
+--ink:#151413;--ink2:#4A4642;--night:#121110;--night2:#1C1A18;
+--bronze:#94632B;--bronze-d:#7C5223;--gold:#C79A57;--wa:#1FAF54;
+--serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--pad:clamp(16px,4vw,48px);--max:1280px;--r:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+html.lock{overflow:hidden}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.04;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+.ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;border:0;background:var(--bronze);color:#fff;font-weight:600;font-size:15px;text-decoration:none;transition:background .2s,transform .2s var(--ease)}
+.btn:hover{background:var(--bronze-d)}.btn:active{transform:scale(.97)}
+.btn .ico{width:18px;height:18px;transition:transform .25s var(--ease)}.btn:hover .ico{transform:translateX(4px)}
+.btn.dark{background:var(--ink)}.btn.dark:hover{background:#000}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px}.skip:focus{top:12px}
+html.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--d,0) * 80ms)}
+html.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}html.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v5H5a1 1 0 0 1-1-1zM20 14h-3v5h2a1 1 0 0 0 1-1z"/><path d="M17 19c0 1.5-2 2-5 2"/></symbol>
+<symbol id="i-return" viewBox="0 0 24 24"><path d="M4 9a8 8 0 1 1-1 5"/><path d="M4 4v5h5"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-8.6-9A4.6 4.6 0 0 1 12 6.6 4.6 4.6 0 0 1 20.6 11C19 15.6 12 20 12 20z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></symbol>
+<symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 9h16l-1 11H5zM8 9V7a4 4 0 0 1 8 0v2"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+<symbol id="i-tt" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 5.5 5"/></symbol>
+<symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
+<symbol id="i-xx" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+<symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></symbol>
+</svg>
+
+<!-- HEADER -->
+<style>
+.hdr{position:sticky;top:0;z-index:40;background:var(--ground);transition:background .3s}
+.hdr.scrolled{background:var(--paper)}
+.hdr .wrap{display:flex;align-items:center;gap:24px;height:78px}
+.logo{display:block;flex:none}.logo img{height:44px;width:auto}
+.nav{display:flex;gap:6px;margin-inline:auto}
+.nav a{position:relative;padding:10px 14px;text-decoration:none;font-weight:500;font-size:15px;border-radius:999px;transition:background .2s}
+.nav a:hover{background:var(--tone)}
+.nav a[aria-current]{background:var(--tone2)}
+.tools{display:flex;align-items:center;gap:4px}
+.sfield{display:flex;align-items:center;gap:10px;width:clamp(180px,18vw,250px);height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--tone);color:var(--ink2);font-size:14px;margin-right:8px;transition:background .2s}
+.sfield:hover{background:var(--tone2)}.sfield .ico{width:18px;height:18px;margin-left:auto;order:2}
+.ib{position:relative;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;transition:background .2s,transform .2s}
+.ib:hover{background:var(--tone)}.ib:active{transform:scale(.92)}
+.badge{position:absolute;top:3px;right:1px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--bronze);color:#fff;font-size:11px;font-weight:600;line-height:19px;text-align:center}
+.badge.bump{animation:bump .45s var(--ease)}
+@keyframes bump{40%{transform:scale(1.45)}}
+.only-sm{display:none}
+@media (max-width:1023px){.nav,.sfield,.hide-sm{display:none}.only-sm{display:grid}.hdr .wrap{height:66px;justify-content:space-between}.logo img{height:36px}}
+@media (max-width:640px){.hdr .cart-top{display:none}}
+</style>
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="IWA home"><img src="img/logo.png" alt="IWA — Character in every thread" width="351" height="120"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#top" aria-current="page">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#story">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="sfield" type="button" data-open="search"><span>Search products…</span><svg class="ico"><use href="#i-search"/></svg></button>
+      <button class="ib only-sm" type="button" data-open="search" aria-label="Search"><svg class="ico"><use href="#i-search"/></svg></button>
+      <button class="ib hide-sm" type="button" data-toast="Customer accounts arrive with the full store launch." aria-label="Account"><svg class="ico"><use href="#i-user"/></svg></button>
+      <button class="ib cart-top" type="button" data-open="cart" aria-label="Cart, 0 items"><svg class="ico"><use href="#i-bag"/></svg><span class="badge" data-count>0</span></button>
+      <button class="ib only-sm" type="button" data-open="menu" aria-label="Open menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<style>
+.hero{position:relative;background:var(--ground)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;min-height:clamp(540px,calc(100vh - 78px - 112px),720px);gap:0}
+.hero-copy{padding:56px 40px 56px 0;position:relative;z-index:2}
+.hero h1{font-size:clamp(46px,5.9vw,86px);line-height:.98;letter-spacing:-.035em}
+.hero h1 .gold{color:var(--bronze)}
+.hero-sub{margin-top:28px;font-size:clamp(17px,1.4vw,20px);color:var(--ink2);max-width:30ch}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:36px}
+.tlink{display:inline-flex;align-items:center;gap:12px;font-weight:600;font-size:15px;text-decoration:none;min-height:44px}
+.tlink .dot{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;transition:transform .25s var(--ease)}
+.tlink .dot .ico{width:16px;height:16px}
+.tlink:hover .dot{transform:translateX(4px)}
+.hero-media{position:relative;align-self:stretch;margin-right:calc(-1 * max(var(--pad),(100vw - var(--max))/2 + var(--pad)));overflow:hidden;background:#d8c8ba}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 45%;animation:drift 18s var(--ease) both}
+@keyframes drift{from{transform:scale(1.12)}to{transform:scale(1.02)}}
+.tag{position:absolute;left:clamp(14px,4%,40px);bottom:clamp(14px,7%,56px);z-index:2;display:flex;align-items:center;gap:16px;padding:12px 12px 12px 18px;border-radius:14px;background:var(--paper);box-shadow:0 14px 40px rgba(0,0,0,.16);animation:rise .8s .7s var(--ease) both}
+.tag b{display:block;font-size:13px;font-weight:600}
+.tag span{font-size:17px;font-weight:600}
+.tag .ib{background:var(--bronze);color:#fff;width:40px;height:40px}
+.tag .ib:hover{background:var(--bronze-d)}
+.tag .ib .ico{width:18px;height:18px}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+.hero-copy>*{animation:rise .8s var(--ease) both}
+.hero-copy>:nth-child(2){animation-delay:.1s}.hero-copy>:nth-child(3){animation-delay:.2s}
+@media (max-width:1023px){
+ .hero .wrap{grid-template-columns:1fr;min-height:0}
+ .hero-copy{padding:28px 0 28px}
+ .hero h1{font-size:clamp(44px,11.5vw,76px)}
+ .hero-sub{margin-top:18px}.hero-cta{margin-top:26px}
+ .hero-media{margin-inline:calc(-1 * var(--pad));aspect-ratio:4/3.1}
+}
+</style>
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1 id="hero-title">Character in <span class="gold">Every</span> Thread.</h1>
+      <p class="hero-sub">Premium streetwear from Kenya. Timeless style, built for what’s next.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#shop">Shop collection <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a class="tlink" href="#story"><span class="dot"><svg class="ico"><use href="#i-arrow"/></svg></span>Our story</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="img/hero-rack.jpg" alt="IWA sweatshirt and tees in black, cream and charcoal hanging on a rail" width="883" height="681" fetchpriority="high">
+      <div class="tag">
+        <div><b>IWA Premium Tee</b><span>KSh 2,500</span></div>
+        <button class="ib" type="button" data-add="premium-tee" aria-label="Choose a size for IWA Premium Tee"><svg class="ico"><use href="#i-plus"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERKS -->
+<style>
+.perks{background:var(--paper)}
+.perks ul{list-style:none;margin-block:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:30px}
+.perks li{display:flex;gap:14px;align-items:center}
+.perks .ico{width:30px;height:30px;color:var(--bronze);stroke-width:1.5}
+.perks b{display:block;font-size:15px;font-weight:600}
+.perks small{display:block;font-size:14px;color:var(--ink2)}
+@media (max-width:860px){.perks ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;padding-block:24px}.perks .ico{width:26px;height:26px}}
+</style>
+<section class="perks" aria-label="Why shop with IWA">
+  <ul class="wrap">
+    <li class="rv"><svg class="ico"><use href="#i-truck"/></svg><div><b>Free shipping</b><small>Across Kenya</small></div></li>
+    <li class="rv" style="--d:1"><svg class="ico"><use href="#i-shield"/></svg><div><b>Secure payments</b><small>Pay with M-PESA</small></div></li>
+    <li class="rv" style="--d:2"><svg class="ico"><use href="#i-headset"/></svg><div><b>24/7 support</b><small>Chat on WhatsApp</small></div></li>
+    <li class="rv" style="--d:3"><svg class="ico"><use href="#i-return"/></svg><div><b>Easy returns</b><small>Hassle-free, 7 days</small></div></li>
+  </ul>
+</section>
+
+<!-- COLLECTION -->
+<style>
+.sec{padding-block:clamp(64px,9vw,128px)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:clamp(28px,4vw,48px)}
+.sec-head h2{font-size:clamp(34px,4.2vw,56px)}
+.sec-head p{color:var(--ink2);font-size:17px;max-width:42ch}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.cat{position:relative;display:block;overflow:hidden;border-radius:var(--r);aspect-ratio:16/11;background:var(--tone);text-decoration:none;color:#fff;border:0;padding:0;text-align:left;width:100%}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.cat:hover img{transform:scale(1.06)}
+.cat::after{content:"";position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(transparent,rgba(10,9,8,.78))}
+.cat .lbl{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;display:flex;align-items:end;justify-content:space-between;gap:12px}
+.cat .h{display:block;font-size:clamp(19px,1.7vw,24px);font-weight:600;letter-spacing:-.01em}.cat h3{font-family:var(--sans);font-size:clamp(19px,1.7vw,24px);font-weight:600;letter-spacing:-.01em}
+.cat small{display:block;margin-top:4px;font-size:14px;opacity:.92;white-space:nowrap}
+.cat .go{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:50%;background:#fff;color:var(--ink);transition:transform .3s var(--ease)}
+.cat:hover .go{transform:translateX(4px)}
+.cat .go .ico{width:18px;height:18px}
+@media (max-width:860px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cat{aspect-ratio:16/12}.cat .lbl{left:14px;right:14px;bottom:14px}.cat .go{width:34px;height:34px}.cat small{white-space:nowrap;font-size:13px}}
+@media (max-width:640px){.cat{aspect-ratio:1/1}.cat .lbl{flex-direction:column;align-items:start}.cat .go{display:none}}
+</style>
+<section class="sec" id="collection" aria-labelledby="col-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 id="col-title">Our collection</h2>
+      <p>Heavyweight cotton, clean cuts and the IWA crest — four ways to wear it.</p>
+    </div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<style>
+.shop{background:var(--paper)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:-4px calc(-1 * var(--pad)) 28px;padding:4px var(--pad)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:42px;padding:0 18px;border:0;border-radius:999px;background:var(--tone);font-size:14px;font-weight:500;transition:background .2s,color .2s}
+.chip:hover{background:var(--tone2)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px) clamp(12px,1.6vw,22px)}
+.card{position:relative;animation:rise .5s var(--ease) both}
+.card .ph{position:relative;aspect-ratio:1;overflow:hidden;border-radius:var(--r);background:var(--tone)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.card:hover .ph img{transform:scale(1.05)}
+.wish{position:absolute;top:12px;right:12px;background:var(--paper)}
+.wish:hover{background:var(--paper)}
+.wish .ico{width:19px;height:19px}
+.wish[aria-pressed=true] .ico{fill:var(--bronze);stroke:var(--bronze)}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 2px 0}
+.card h3{font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:0}
+.card .pr{font-size:16px;margin-top:2px;font-variant-numeric:tabular-nums}
+.add{background:var(--bronze);color:#fff;flex:none}
+.add:hover{background:var(--bronze-d)}
+.add .ico{width:20px;height:20px}
+.empty{grid-column:1/-1;padding:40px 0;color:var(--ink2)}
+@media (max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card .row{padding-top:12px;align-items:start}.card h3,.card .pr{font-size:15px}.wish{top:8px;right:8px;width:38px;height:38px}.card .add{width:40px;height:40px}}
+</style>
+<section class="sec shop" id="shop" aria-labelledby="shop-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 id="shop-title">New this season</h2>
+      <p>Pick a piece, choose your size and it’s in your cart. Checkout runs on WhatsApp with M-PESA.</p>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- PROMO DUO -->
+<style>
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,1.6vw,22px)}
+.craft{position:relative;overflow:hidden;border-radius:var(--r);background:var(--night);color:#fff;min-height:420px;display:flex;align-items:center}
+.craft img{position:absolute;right:0;top:0;width:62%;height:100%;object-fit:cover;opacity:.9}
+.craft .in{position:relative;z-index:1;padding:clamp(28px,4vw,56px);max-width:440px}
+.craft h2{font-size:clamp(36px,4vw,56px)}
+.craft p{margin:18px 0 30px;color:#DCD6CF;font-size:17px}
+.craft::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--night) 38%,rgba(18,17,16,.15));pointer-events:none}
+.craft .in{z-index:2}
+.face{position:relative;overflow:hidden;border-radius:var(--r);background:#F4F4F4;min-height:420px}
+.face img.m{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 20%}
+@media (max-width:960px){.duo{grid-template-columns:1fr}.craft,.face{min-height:0}.craft{aspect-ratio:auto}.craft .in{padding:40px 24px 44px}.craft img{width:100%;opacity:.55}.craft::before{background:rgba(18,17,16,.45)}.face{aspect-ratio:775/439}}
+</style>
+<section class="sec" aria-labelledby="craft-title" style="padding-bottom:0">
+  <div class="wrap duo">
+    <div class="craft rv">
+      <img src="img/fabric.jpg" alt="" width="523" height="420" loading="lazy">
+      <div class="in">
+        <h2 id="craft-title">Crafted for more.</h2>
+        <p>Dense cotton fleece, double-stitched seams and a crest that’s embroidered, not printed. Made to be worn hard and look better for it.</p>
+        <a class="btn" href="#shop">Explore collection <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="face rv" style="--d:1">
+      <img class="m" src="img/model.jpg" alt="Man in sunglasses wearing the black IWA hoodie with the bronze crest" width="775" height="439" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<style>
+.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
+.story h2{font-size:clamp(34px,4.2vw,56px)}
+.story .lead{margin-top:22px;font-size:clamp(18px,1.5vw,21px);line-height:1.5}
+.vals{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:18px}
+.vals li{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start}
+.vals .ic{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--tone);color:var(--bronze)}
+.vals b{display:block;font-size:16px}
+.vals span{color:var(--ink2);font-size:15px}
+.story .pic{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/4.3;background:#eee}
+.story .pic img{width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+@media (max-width:860px){.story .wrap{grid-template-columns:1fr}.story .pic{order:-1;aspect-ratio:4/3.4}}
+</style>
+<section class="sec story" id="story" aria-labelledby="story-title">
+  <div class="wrap">
+    <div>
+      <h2 id="story-title" class="rv">More than fashion&nbsp;— a&nbsp;statement.</h2>
+      <p class="lead rv" style="--d:1">IWA is a modern streetwear brand built on creativity, culture and confidence. Our designs speak to the dreamers, the builders and the trendsetters.</p>
+      <ul class="vals">
+        <li class="rv" style="--d:2"><span class="ic"><svg class="ico"><use href="#i-shield"/></svg></span><div><b>Premium quality</b><span>Heavyweight fabrics chosen to hold their shape wash after wash.</span></div></li>
+        <li class="rv" style="--d:3"><span class="ic"><svg class="ico"><use href="#i-shop"/></svg></span><div><b>Timeless designs</b><span>Black, cream and charcoal. Pieces you’ll still reach for in five years.</span></div></li>
+        <li class="rv" style="--d:4"><span class="ic"><svg class="ico"><use href="#i-pin"/></svg></span><div><b>Built in Kenya</b><span>Designed in Nairobi, delivered free to every county.</span></div></li>
+      </ul>
+    </div>
+    <div class="pic rv" style="--d:1"><img src="img/about.jpg" alt="Back view of a man in the black IWA hoodie with the large crest and wordmark, city buildings behind" width="492" height="427" loading="lazy"></div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<style>
+.ftr{background:var(--night);color:#EDE8E2;padding-top:clamp(56px,7vw,96px)}
+.ftr .top{display:grid;grid-template-columns:1.3fr .8fr 1fr 1.5fr;gap:40px}
+.ftr .logo img{height:52px}
+.ftr p.t{margin-top:18px;color:#B9B1A8;font-size:15px;max-width:30ch}
+.ftr h2{font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:0;margin-bottom:16px;color:#fff}
+.ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ftr ul a{display:inline-flex;align-items:center;gap:10px;min-height:32px;text-decoration:none;color:#D9D2CA;font-size:15px}
+.ftr ul a:hover{color:var(--gold)}
+.ftr ul .ico{width:18px;height:18px;color:var(--gold)}
+.soc{display:flex;gap:6px;margin-top:14px}
+.soc a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--night2);color:#fff;transition:background .2s,color .2s}
+.soc a:hover{background:var(--gold);color:var(--night)}
+.soc .ico{width:19px;height:19px}
+.nl p{color:#B9B1A8;font-size:15px;margin-bottom:16px}
+.nl form{display:flex;gap:8px;padding:6px;border-radius:999px;background:var(--night2)}
+.nl input{flex:1;min-width:0;height:46px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#fff;font-size:16px}
+.nl input::placeholder{color:#8F877E}
+.nl input:focus{outline:none}
+.nl form:focus-within{box-shadow:0 0 0 2px var(--gold)}
+.nl button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--gold);color:var(--night);display:grid;place-items:center}
+.nl button:hover{background:#d9ad6b}
+.nl .msg{min-height:22px;margin-top:10px;font-size:14px;color:var(--gold)}
+.big{display:block;margin-top:clamp(48px,7vw,96px);font-family:var(--serif);font-weight:600;font-size:clamp(88px,22vw,330px);line-height:.78;letter-spacing:.06em;color:#26231F;text-align:center;user-select:none}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding-block:22px;color:#9E968D;font-size:14px}
+.legal a{color:#9E968D;text-decoration:none}.legal a:hover{color:#fff}
+@media (max-width:1023px){.ftr .top{grid-template-columns:1fr 1fr}.ftr .brand,.nl{grid-column:1/-1}}
+@media (max-width:640px){.ftr{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
+</style>
+<footer class="ftr" id="contact" aria-labelledby="ft-title">
+  <h2 id="ft-title" class="sr">Contact and links</h2>
+  <div class="wrap top">
+    <div class="brand">
+      <a class="logo" href="#top" aria-label="IWA home"><img src="img/logo-white.png" alt="IWA — Character in every thread" width="351" height="120" loading="lazy"></a>
+      <p class="t">Premium streetwear, designed in Nairobi for the dreamers, the builders and the trendsetters.</p>
+    </div>
+    <div>
+      <h2>Quick links</h2>
+      <ul><li><a href="#top">Home</a></li><li><a href="#shop">Shop</a></li><li><a href="#story">About</a></li><li><a href="#contact">Contact</a></li></ul>
+    </div>
+    <div>
+      <h2>Get in touch</h2>
+      <ul>
+        <li><a href="mailto:info@iwa.co.ke"><svg class="ico"><use href="#i-mail"/></svg>info@iwa.co.ke</a></li>
+        <li><a href="tel:+254700000000"><svg class="ico"><use href="#i-phone"/></svg>+254 700 000 000</a></li>
+        <li><a href="#contact"><svg class="ico"><use href="#i-pin"/></svg>Nairobi, Kenya</a></li>
+      </ul>
+      <div class="soc">
+        <a href="#" aria-label="IWA on Instagram"><svg class="ico"><use href="#i-ig"/></svg></a>
+        <a href="#" aria-label="IWA on TikTok"><svg class="ico"><use href="#i-tt"/></svg></a>
+        <a href="#" aria-label="IWA on YouTube"><svg class="ico"><use href="#i-yt"/></svg></a>
+        <a href="#" aria-label="IWA on X"><svg class="ico"><use href="#i-xx"/></svg></a>
+        <a href="#" aria-label="IWA on Facebook"><svg class="ico"><use href="#i-fb"/></svg></a>
+      </div>
+    </div>
+    <div class="nl">
+      <h2>Subscribe to our newsletter</h2>
+      <p>New drops and restocks, first. No spam.</p>
+      <form id="nl" novalidate>
+        <label class="sr" for="nl-email">Email address</label>
+        <input id="nl-email" type="email" placeholder="Your email address" autocomplete="email" required aria-describedby="nl-msg">
+        <button type="submit" aria-label="Subscribe"><svg class="ico"><use href="#i-arrow"/></svg></button>
+      </form>
+      <p class="msg" id="nl-msg" role="status"></p>
+    </div>
+  </div>
+  <span class="big" aria-hidden="true">IWA</span>
+  <div class="wrap legal"><span>© 2026 IWA. All rights reserved.</span><span><a href="#">Privacy policy</a> &nbsp;·&nbsp; <a href="#">Terms of service</a></span></div>
+</footer>
+
+<!-- MOBILE TAB BAR + WHATSAPP -->
+<style>
+.tabbar{display:none}
+@media (max-width:640px){
+ .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(5,1fr);background:var(--paper);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.06)}
+ .tabbar a,.tabbar button{position:relative;display:grid;justify-items:center;gap:2px;min-height:52px;padding:4px 0;border:0;background:none;text-decoration:none;font-size:11.5px;font-weight:500;color:var(--ink2)}
+ .tabbar .ico{width:23px;height:23px}
+ .tabbar [aria-current]{color:var(--bronze)}
+ .tabbar .badge{top:0;right:calc(50% - 22px)}
+}
+.wa{position:fixed;right:18px;bottom:22px;z-index:44;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;box-shadow:0 10px 28px rgba(31,175,84,.35);transition:transform .25s var(--ease);animation:rise .6s 1.2s var(--ease) both}
+.wa:hover{transform:scale(1.07)}
+.wa .ico{width:30px;height:30px}
+@media (max-width:640px){.wa{bottom:calc(78px + env(safe-area-inset-bottom));right:14px;width:54px;height:54px}}
+</style>
+<nav class="tabbar" aria-label="Quick">
+  <a href="#top" data-tab="top" aria-current="page"><svg class="ico"><use href="#i-home"/></svg>Home</a>
+  <a href="#shop" data-tab="shop"><svg class="ico"><use href="#i-shop"/></svg>Shop</a>
+  <a href="#story" data-tab="story"><svg class="ico"><use href="#i-info"/></svg>About</a>
+  <a href="#contact" data-tab="contact"><svg class="ico"><use href="#i-chat"/></svg>Contact</a>
+  <button type="button" data-open="cart" aria-label="Cart, 0 items"><svg class="ico"><use href="#i-bag"/></svg>Cart<span class="badge" data-count>0</span></button>
+</nav>
+<a class="wa" id="wa" href="https://wa.me/254700000000?text=Hello%20IWA%2C%20I%27d%20like%20to%20ask%20about%20your%20collection." target="_blank" rel="noopener" aria-label="Chat with IWA on WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
+
+<!-- DIALOGS -->
+<style>
+dialog{border:0;padding:0;color:var(--ink);background:var(--paper);max-width:none;max-height:none}
+dialog::backdrop{background:rgba(12,11,10,.5)}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px}
+.dlg-head h2{font-size:26px}
+/* drawer */
+.drawer{margin:0 0 0 auto;height:100%;width:min(440px,100%);display:none;flex-direction:column}
+.drawer[open]{display:flex;animation:slideL .4s var(--ease)}
+.drawer.left{margin:0 auto 0 0}.drawer.left[open]{animation:slideR .4s var(--ease)}
+@keyframes slideL{from{transform:translateX(100%)}}@keyframes slideR{from{transform:translateX(-100%)}}
+.lines{flex:1;overflow-y:auto;padding:4px 20px;list-style:none;margin:0}
+.line{display:grid;grid-template-columns:84px 1fr auto;gap:14px;padding:14px 0}
+.line+.line{border-top:6px solid var(--ground)}
+.line img{width:84px;height:84px;object-fit:cover;border-radius:10px;background:var(--tone)}
+.line h3{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:0}
+.line .pr{font-size:15px;margin:2px 0 8px;font-variant-numeric:tabular-nums}
+.ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qty{display:inline-flex;align-items:center;border-radius:999px;background:var(--tone)}
+.qty button{width:36px;height:36px;border:0;background:none;display:grid;place-items:center;border-radius:50%}
+.qty button:hover{background:var(--tone2)}
+.qty .ico{width:16px;height:16px}
+.qty output{min-width:22px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.ctl select{height:36px;border:0;border-radius:999px;background:var(--tone);padding:0 12px;font-size:14px}
+.rm{align-self:start}
+.rm .ico{width:19px;height:19px}
+.foot{padding:18px 20px calc(20px + env(safe-area-inset-bottom));background:var(--ground)}
+.sum{display:grid;gap:6px;margin-bottom:14px;font-variant-numeric:tabular-nums}
+.sum div{display:flex;justify-content:space-between}
+.sum .tot{font-size:20px;font-weight:600;margin-top:4px}
+.code{display:flex;gap:8px;margin-bottom:12px}
+.code input{flex:1;height:46px;border:0;border-radius:999px;background:var(--paper);padding:0 16px;font-size:16px}
+.code .btn{min-height:46px;padding:0 20px}
+.cmsg{font-size:13.5px;color:var(--bronze);min-height:18px;margin:-4px 0 10px}
+.foot>.btn{width:100%}
+.foot .wa-btn{background:var(--ink)}
+.foot .wa-btn:hover{background:#000}
+.cont{display:block;width:100%;margin-top:10px;min-height:44px;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.cempty{flex:1;display:grid;place-content:center;justify-items:center;gap:16px;padding:40px;text-align:center;color:var(--ink2)}
+.cempty .ico{width:44px;height:44px;color:var(--bronze)}
+/* search */
+.search{margin:0 auto auto;width:100%;max-width:none}
+.search[open]{animation:drop .35s var(--ease)}
+@keyframes drop{from{transform:translateY(-30px);opacity:0}}
+.sbar{display:flex;align-items:center;gap:12px;max-width:var(--max);margin:auto;padding:16px var(--pad)}
+.sbar .ico{color:var(--ink2)}
+.sbar input{flex:1;height:52px;border:0;background:transparent;font-size:20px}
+.sbar input:focus{outline:none}
+.sbar input::-webkit-search-cancel-button{display:none}
+.sres{max-width:var(--max);margin:auto;padding:0 var(--pad) 26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.sres button{display:flex;align-items:center;gap:14px;padding:10px;border:0;border-radius:12px;background:var(--ground);text-align:left;transition:background .2s}
+.sres button:hover{background:var(--tone)}
+.sres img{width:56px;height:56px;border-radius:8px;object-fit:cover}
+.sres b{display:block;font-size:15px}.sres span{font-size:14px;color:var(--ink2)}
+.shint{grid-column:1/-1;color:var(--ink2);font-size:15px;padding:6px 2px}
+/* size picker */
+.size{width:min(520px,calc(100% - 32px));border-radius:20px;margin:auto}
+.size[open]{animation:pop .3s var(--ease)}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.sz-body{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:0 20px 22px}
+.sz-body img{width:170px;height:170px;object-fit:cover;border-radius:12px;background:var(--tone)}
+.sz-body h3{font-family:var(--sans);font-size:18px;font-weight:600;letter-spacing:0}
+.sz-body .pr{font-size:20px;font-weight:600;margin:4px 0 14px}
+.sizes{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0 0 16px}
+.sizes legend{font-size:14px;color:var(--ink2);margin-bottom:8px;padding:0}
+.sizes label{position:relative}
+.sizes input{position:absolute;opacity:0;inset:0}
+.sizes span{display:grid;place-items:center;min-width:50px;height:44px;padding:0 12px;border-radius:10px;background:var(--tone);font-weight:600;font-size:14px;transition:background .2s,color .2s}
+.sizes input:checked+span{background:var(--bronze);color:#fff}
+.sizes input:focus-visible+span{outline:2px solid var(--bronze);outline-offset:2px}
+.sz-act{display:flex;gap:10px;align-items:center}
+.sz-act .btn{flex:1}
+@media (max-width:640px){
+ .size{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+ .size[open]{animation:up .35s var(--ease)}
+ @keyframes up{from{transform:translateY(100%)}}
+ .sz-body{grid-template-columns:96px 1fr;gap:6px 14px;align-items:start}.sz-body img{width:96px;height:96px;grid-row:span 2}.sz-body>div{display:contents}
+ .sz-body .pr{margin:0}.sizes{grid-column:1/-1;margin-top:12px}.sz-act{grid-column:1/-1}
+}
+/* menu */
+.menu nav{display:grid;padding:8px 20px}
+.menu nav a{font-family:var(--serif);font-size:34px;font-weight:600;text-decoration:none;padding:10px 0;letter-spacing:-.02em}
+.menu .mfoot{margin-top:auto;padding:20px;background:var(--ground);display:grid;gap:12px}
+.menu .mfoot .btn{background:var(--wa)}
+/* toast */
+.toast{position:fixed;left:50%;bottom:28px;z-index:60;display:flex;align-items:center;gap:16px;max-width:calc(100% - 32px);padding:12px 12px 12px 18px;border-radius:14px;background:var(--ink);color:#fff;font-size:15px;transform:translate(-50%,140%);opacity:0;transition:transform .4s var(--ease),opacity .3s;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.toast button{border:0;background:var(--gold);color:var(--night);font-weight:600;border-radius:999px;min-height:36px;padding:0 14px;font-size:14px}
+.toast button:empty{display:none}
+@media (max-width:640px){.toast{bottom:calc(84px + env(safe-area-inset-bottom))}}
+</style>
+
+<dialog class="drawer" id="dlg-cart" aria-labelledby="cart-title">
+  <div class="dlg-head"><h2 id="cart-title">Your cart</h2><button class="ib" type="button" data-close aria-label="Close cart"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <ul class="lines" id="lines"></ul>
+  <div class="cempty" id="cempty" hidden>
+    <svg class="ico"><use href="#i-bag"/></svg>
+    <p>Your cart is empty. The rail is full, though.</p>
+    <a class="btn" href="#shop" data-close>Shop collection <svg class="ico"><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="foot" id="cfoot">
+    <form class="code" id="code"><label class="sr" for="code-in">Discount code</label><input id="code-in" placeholder="Enter discount code" autocomplete="off" aria-describedby="cmsg"><button class="btn" type="submit">Apply</button></form>
+    <p class="cmsg" id="cmsg" role="status"></p>
+    <div class="sum" id="sum"></div>
+    <a class="btn wa-btn" id="checkout" href="#" target="_blank" rel="noopener"><svg class="ico" style="width:20px;height:20px"><use href="#i-wa"/></svg>Checkout on WhatsApp</a>
+    <button class="cont" type="button" data-close>Continue shopping</button>
+  </div>
+</dialog>
+
+<dialog class="search" id="dlg-search" aria-label="Search products">
+  <form class="sbar" id="sform" role="search">
+    <svg class="ico"><use href="#i-search"/></svg>
+    <label class="sr" for="q">Search products</label>
+    <input id="q" type="search" placeholder="Search hoodies, tees, jackets…" autocomplete="off" enterkeyhint="search">
+    <button class="ib" type="button" data-close aria-label="Close search"><svg class="ico"><use href="#i-x"/></svg></button>
+  </form>
+  <div class="sres" id="sres" aria-live="polite"></div>
+</dialog>
+
+<dialog class="size" id="dlg-size" aria-labelledby="sz-title">
+  <div class="dlg-head"><h2 id="sz-title">Choose your size</h2><button class="ib" type="button" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <form class="sz-body" id="szf">
+    <img id="sz-img" src="" alt="" width="170" height="170">
+    <div>
+      <h3 id="sz-name"></h3>
+      <p class="pr" id="sz-price"></p>
+      <fieldset class="sizes" id="sz-sizes"><legend>Size</legend></fieldset>
+      <div class="sz-act">
+        <div class="qty"><button type="button" id="sz-dec" aria-label="Decrease quantity"><svg class="ico"><use href="#i-minus"/></svg></button><output id="sz-qty" aria-live="polite">1</output><button type="button" id="sz-inc" aria-label="Increase quantity"><svg class="ico"><use href="#i-plus"/></svg></button></div>
+        <button class="btn" type="submit">Add to cart <svg class="ico"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="drawer left menu" id="dlg-menu" aria-label="Menu">
+  <div class="dlg-head"><img src="img/logo.png" alt="IWA" style="height:36px;width:auto"><button class="ib" type="button" data-close aria-label="Close menu"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <nav aria-label="Mobile"><a href="#top" data-close>Home</a><a href="#shop" data-close>Shop</a><a href="#story" data-close>About</a><a href="#contact" data-close>Contact</a></nav>
+  <div class="mfoot">
+    <a class="btn" href="https://wa.me/254700000000" target="_blank" rel="noopener"><svg class="ico" style="width:20px;height:20px"><use href="#i-wa"/></svg>Chat on WhatsApp</a>
+    <span style="font-size:14px;color:var(--ink2)">info@iwa.co.ke · +254 700 000 000</span>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-t"></span><button type="button" id="toast-b"></button></div>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const WA='254700000000'; // sample number from the design — replace before launch
+const CODES={IWA10:.10}; // sample discount code
+const P=[
+ {id:'hoodie',name:'IWA Hoodie',price:3500,img:'p-hoodie.jpg',cat:'hoodies',sizes:['S','M','L','XL','XXL']},
+ {id:'premium-tee',name:'IWA Premium Tee',price:2500,img:'p-tee.jpg',cat:'tshirts',sizes:['S','M','L','XL','XXL']},
+ {id:'jacket',name:'IWA Jacket',price:4500,img:'p-jacket.jpg',cat:'jackets',sizes:['S','M','L','XL','XXL']},
+ {id:'oversized-tee',name:'IWA Oversized Tee',price:2800,img:'p-otee.jpg',cat:'tshirts',sizes:['S','M','L','XL','XXL']},
+ {id:'essential-hoodie',name:'IWA Essential Hoodie',price:3800,img:'p-zip.jpg',cat:'hoodies',sizes:['S','M','L','XL','XXL']},
+ {id:'cap',name:'IWA Signature Cap',price:1000,img:'cat-cap.jpg',cat:'accessories',sizes:['One size']}
+];
+const CATS=[
+ {id:'hoodies',name:'Hoodies',img:'cat-hoodie.jpg'},
+ {id:'tshirts',name:'T-Shirts',img:'cat-tee.jpg'},
+ {id:'jackets',name:'Jackets',img:'cat-jacket.jpg'},
+ {id:'accessories',name:'Accessories',img:'cat-cap.jpg'}
+];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ksh=n=>'KSh '+n.toLocaleString('en-KE');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=id=>P.find(p=>p.id===id);
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let cart=load('iwa-cart-v1',[]).filter(l=>byId(l.id));
+let wish=new Set(load('iwa-wish-v1',[]));
+let promo=load('iwa-code-v1','');
+let filter='all';
+
+/* categories */
+$('#cats').innerHTML=CATS.map((c,i)=>{const from=Math.min(...P.filter(p=>p.cat===c.id).map(p=>p.price));
+ return `<button class="cat rv" style="--d:${i}" type="button" data-cat="${c.id}"><img src="img/${c.img}" alt="" loading="lazy"><span class="lbl"><span><span class="h">${c.name}</span><small>From ${ksh(from)}</small></span><span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span></span></button>`}).join('');
+
+/* chips + grid */
+const chipList=[{id:'all',name:'All'},...CATS];
+function renderChips(){$('#chips').innerHTML=chipList.map(c=>`<button class="chip" type="button" data-filter="${c.id}" aria-pressed="${c.id===filter}">${c.name}</button>`).join('')}
+function renderGrid(){
+ const list=P.filter(p=>filter==='all'||p.cat===filter);
+ $('#grid').innerHTML=list.length?list.map((p,i)=>`<article class="card" style="animation-delay:${i*60}ms">
+  <div class="ph"><img src="img/${p.img}" alt="${esc(p.name)}" loading="lazy" width="500" height="500">
+  <button class="ib wish" type="button" data-wish="${p.id}" aria-pressed="${wish.has(p.id)}" aria-label="Save ${esc(p.name)} to wishlist"><svg class="ico"><use href="#i-heart"/></svg></button></div>
+  <div class="row"><div><h3>${esc(p.name)}</h3><p class="pr">${ksh(p.price)}</p></div>
+  <button class="ib add" type="button" data-add="${p.id}" aria-label="Add ${esc(p.name)} to cart"><svg class="ico"><use href="#i-bag"/></svg></button></div></article>`).join('')
+  :'<p class="empty">Nothing here yet — new pieces drop soon.</p>';
+}
+function setFilter(f){filter=f;renderChips();renderGrid()}
+renderChips();renderGrid();
+
+/* dialogs */
+const D={cart:$('#dlg-cart'),search:$('#dlg-search'),size:$('#dlg-size'),menu:$('#dlg-menu')};
+let opener=null;
+function open(name,from){const d=D[name];if(!d||d.open)return;opener=from||document.activeElement;Object.values(D).forEach(x=>x.open&&x.close());
+ d.showModal();document.documentElement.classList.add('lock');
+ if(name==='search'){const q=$('#q');q.value='';renderSearch('');setTimeout(()=>q.focus(),30)}}
+Object.values(D).forEach(d=>{
+ d.addEventListener('close',()=>{if(!Object.values(D).some(x=>x.open))document.documentElement.classList.remove('lock');if(opener&&opener.focus&&document.contains(opener))opener.focus({preventScroll:true})});
+ d.addEventListener('click',e=>{if(e.target===d)d.close()});
+});
+
+/* size picker */
+let pick=null,pq=1;
+function openSize(id,from){const p=byId(id);if(!p)return;pick=p;pq=1;
+ $('#sz-img').src='img/'+p.img;$('#sz-img').alt=p.name;$('#sz-name').textContent=p.name;$('#sz-price').textContent=ksh(p.price);$('#sz-qty').textContent=1;
+ const def=p.sizes.includes('M')?'M':p.sizes[0];
+ $('#sz-sizes').innerHTML='<legend>Size</legend>'+p.sizes.map(s=>`<label><input type="radio" name="sz" value="${s}" ${s===def?'checked':''}><span>${s}</span></label>`).join('');
+ open('size',from)}
+$('#sz-dec').onclick=()=>{pq=Math.max(1,pq-1);$('#sz-qty').textContent=pq};
+$('#sz-inc').onclick=()=>{pq=Math.min(10,pq+1);$('#sz-qty').textContent=pq};
+$('#szf').addEventListener('submit',e=>{e.preventDefault();const s=($('#szf').querySelector('input[name=sz]:checked')||{}).value;if(!pick||!s)return;
+ addToCart(pick.id,s,pq);D.size.close();toast(`${pick.name} (${s}) added to cart`,'View cart',()=>open('cart'))});
+
+/* cart */
+function addToCart(id,size,q){const l=cart.find(x=>x.id===id&&x.size===size);if(l)l.q=Math.min(10,l.q+q);else cart.push({id,size,q});commit(true)}
+function totals(){const sub=cart.reduce((a,l)=>a+byId(l.id).price*l.q,0);const rate=CODES[promo]||0;const off=Math.round(sub*rate);return{sub,off,tot:sub-off}}
+function commit(bump){save('iwa-cart-v1',cart);renderCart();const n=cart.reduce((a,l)=>a+l.q,0);
+ $$('[data-count]').forEach(b=>{b.textContent=n;if(bump){b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}});
+ $$('[data-open=cart]').forEach(b=>b.setAttribute('aria-label',`Cart, ${n} item${n===1?'':'s'}`))}
+function renderCart(){
+ const empty=!cart.length;$('#cempty').hidden=!empty;$('#cfoot').hidden=empty;$('#lines').hidden=empty;
+ $('#lines').innerHTML=cart.map((l,i)=>{const p=byId(l.id);return `<li class="line"><img src="img/${p.img}" alt="">
+  <div><h3>${esc(p.name)}</h3><p class="pr">${ksh(p.price*l.q)}</p><div class="ctl">
+  <div class="qty"><button type="button" data-dec="${i}" aria-label="Decrease quantity"><svg class="ico"><use href="#i-minus"/></svg></button><output>${l.q}</output><button type="button" data-inc="${i}" aria-label="Increase quantity"><svg class="ico"><use href="#i-plus"/></svg></button></div>
+  ${p.sizes.length>1?`<label class="sr" for="ls${i}">Size</label><select id="ls${i}" data-size="${i}">${p.sizes.map(s=>`<option ${s===l.size?'selected':''}>${s}</option>`).join('')}</select>`:`<span style="font-size:14px;color:var(--ink2)">${esc(l.size)}</span>`}
+  </div></div><button class="ib rm" type="button" data-rm="${i}" aria-label="Remove ${esc(p.name)}"><svg class="ico"><use href="#i-trash"/></svg></button></li>`}).join('');
+ const t=totals();
+ $('#sum').innerHTML=`<div><span>Subtotal</span><span>${ksh(t.sub)}</span></div>${t.off?`<div><span>Discount (${esc(promo)})</span><span>−${ksh(t.off)}</span></div>`:''}<div><span>Delivery</span><span>Free</span></div><div class="tot"><span>Total</span><span>${ksh(t.tot)}</span></div>`;
+ const msg=['Hello IWA, I would like to order:',...cart.map(l=>{const p=byId(l.id);return `• ${p.name} (${l.size}) × ${l.q} — ${ksh(p.price*l.q)}`}),'',`Subtotal: ${ksh(t.sub)}`,...(t.off?[`Discount ${promo}: −${ksh(t.off)}`]:[]),`Total: ${ksh(t.tot)}`,'Payment: M-PESA','Delivery location: '].join('\n');
+ $('#checkout').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+}
+$('#lines').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.inc){const l=cart[+b.dataset.inc];l.q=Math.min(10,l.q+1)}
+ else if(b.dataset.dec){const l=cart[+b.dataset.dec];if(l.q>1)l.q--;else cart.splice(+b.dataset.dec,1)}
+ else if(b.dataset.rm){cart.splice(+b.dataset.rm,1)} else return;
+ commit();if(!cart.length)$('#cempty .btn').focus()});
+$('#lines').addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;const i=+s.dataset.size,l=cart[i];
+ const dup=cart.findIndex((x,j)=>j!==i&&x.id===l.id&&x.size===s.value);if(dup>-1){cart[dup].q=Math.min(10,cart[dup].q+l.q);cart.splice(i,1)}else l.size=s.value;commit()});
+$('#code').addEventListener('submit',e=>{e.preventDefault();const c=$('#code-in').value.trim().toUpperCase();
+ if(!c){promo='';$('#cmsg').textContent=''}else if(CODES[c]){promo=c;$('#cmsg').textContent=`${c} applied — ${CODES[c]*100}% off.`}else{promo='';$('#cmsg').textContent=`“${c}” isn’t a valid code.`}
+ save('iwa-code-v1',promo);renderCart()});
+if(promo){$('#code-in').value=promo;$('#cmsg').textContent=`${promo} applied — ${CODES[promo]*100}% off.`}
+
+/* search */
+function renderSearch(q){q=q.trim().toLowerCase();
+ const list=q?P.filter(p=>(p.name+' '+p.cat).toLowerCase().includes(q)):P.slice(0,4);
+ $('#sres').innerHTML=(q?'':'<p class="shint">Popular right now</p>')+(list.length?list.map(p=>`<button type="button" data-add="${p.id}"><img src="img/${p.img}" alt=""><span><b>${esc(p.name)}</b><span>${ksh(p.price)}</span></span></button>`).join(''):`<p class="shint">No matches for “${esc(q)}”. Try hoodie, tee or jacket.</p>`)}
+$('#q').addEventListener('input',e=>renderSearch(e.target.value));
+$('#sform').addEventListener('submit',e=>{e.preventDefault();const b=$('#sres button');if(b)b.click()});
+
+/* toast */
+let tt;function toast(text,label,act){$('#toast-t').textContent=text;const b=$('#toast-b');b.textContent=label||'';b.onclick=()=>{hide();act&&act()};
+ $('#toast').classList.add('show');clearTimeout(tt);tt=setTimeout(hide,4200)}
+function hide(){$('#toast').classList.remove('show')}
+
+/* global clicks */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-open],[data-close],[data-add],[data-wish],[data-cat],[data-filter],[data-toast]');if(!t)return;
+ if(t.dataset.open){e.preventDefault();open(t.dataset.open,t)}
+ else if('close' in t.dataset){const d=t.closest('dialog');if(d){opener=null;d.close()}}
+ else if(t.dataset.add){e.preventDefault();openSize(t.dataset.add,t)}
+ else if(t.dataset.wish){const id=t.dataset.wish;wish.has(id)?wish.delete(id):wish.add(id);save('iwa-wish-v1',[...wish]);t.setAttribute('aria-pressed',wish.has(id));toast(wish.has(id)?'Saved to your wishlist':'Removed from your wishlist')}
+ else if(t.dataset.cat){setFilter(t.dataset.cat);$('#shop').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ else if(t.dataset.filter){setFilter(t.dataset.filter)}
+ else if(t.dataset.toast){toast(t.dataset.toast)}
+});
+
+/* newsletter (needs a mailing service before launch) */
+$('#nl').addEventListener('submit',e=>{e.preventDefault();const i=$('#nl-email');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(i.value.trim())){$('#nl-msg').textContent='Please enter a valid email address.';i.focus();return}
+ $('#nl-msg').textContent='Thanks — you’re on the list for new drops.';i.value=''});
+
+/* header + active section */
+const hdr=$('#hdr');const onScroll=()=>hdr.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',onScroll,{passive:true});onScroll();
+if('IntersectionObserver' in window){
+ const revealObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');revealObs.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ $$('.rv').forEach(el=>revealObs.observe(el));
+ const map={top:'top',collection:'shop',shop:'shop',story:'story',contact:'contact'};
+ const secObs=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const k=map[en.target.id];
+  $$('.tabbar [data-tab]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.tab===k));
+  $$('.nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(k==='top'?'top':k)))}),{rootMargin:'-45% 0px -50% 0px'});
+ ['top','collection','shop','story','contact'].forEach(id=>{const el=document.getElementById(id);el&&secObs.observe(el)});
+}else $$('.rv').forEach(el=>el.classList.add('in'));
+setTimeout(()=>$$('.rv').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')}),1500);
+
+commit();
+}
+</script>
+</body>
+</html>

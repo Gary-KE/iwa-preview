@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IWA Homepage — Design Preview</title>
+<link rel="icon" href="illustrated/img/emblem.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#151413;--bar:#1E1C1A;--ink:#F2EEE9;--mute:#A79F96;--bronze:#C79A57}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;padding:10px clamp(12px,3vw,28px);background:var(--bar);flex-wrap:wrap}
+.bar h1{font-size:15px;font-weight:600;margin:0;display:flex;align-items:center;gap:10px}
+.bar h1 img{width:26px;height:auto}
+.bar h1 span{color:var(--mute);font-weight:400}
+.ctrls{display:flex;gap:10px;flex-wrap:wrap}
+.seg{display:flex;padding:4px;border-radius:999px;background:#0F0E0D}
+.seg button{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--mute);font:600 14px Inter,system-ui,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.seg button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.seg button[aria-pressed=true]{background:var(--bronze);color:#15120E}
+.seg button:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+.meta{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.stage{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden;padding:clamp(10px,2.5vw,28px)}
+.dev{position:relative;transform-origin:top left;transition:opacity .25s}
+.dev.swap{opacity:0}
+.frame{position:absolute;left:0;top:0;background:#0A0A0A}
+.laptop .frame{border-radius:18px 18px 0 0}
+.laptop .base{position:absolute;left:-90px;right:-90px;height:34px;background:#2A2826;border-radius:0 0 26px 26px}
+.laptop .base::after{content:"";position:absolute;left:50%;top:0;width:220px;height:12px;margin-left:-110px;background:#1C1B1A;border-radius:0 0 14px 14px}
+.phone .frame{border-radius:58px;box-shadow:0 0 0 2px #2C2A28}
+.phone .frame::before{content:"";position:absolute;left:50%;top:24px;width:110px;height:30px;margin-left:-55px;background:#000;border-radius:20px;z-index:2;pointer-events:none}
+iframe{display:block;border:0;background:#F4F1ED}
+.phone iframe{border-radius:44px}
+.laptop iframe{border-radius:4px}
+.hint{margin:0;padding:0 12px;text-align:center;color:var(--mute);font-size:12.5px}
+.hint a{color:var(--bronze)}
+@media (max-width:640px){.bar h1 span,.meta{display:none}.seg button{padding:0 12px;font-size:13px}.seg button svg{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1><img src="illustrated/img/emblem.png" alt="">IWA homepage <span>· design preview</span></h1>
+  <div class="ctrls">
+    <div class="seg" role="group" aria-label="Design version">
+      <button type="button" data-ver="illustrated" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>Illustrated</button>
+      <button type="button" data-ver="photos" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg>With images</button>
+    </div>
+    <div class="seg" role="group" aria-label="Device">
+      <button type="button" data-mode="laptop" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Laptop</button>
+      <button type="button" data-mode="mobile" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Mobile</button>
+    </div>
+  </div>
+  <span class="meta" id="meta"></span>
+</div>
+<div class="stage" id="stage">
+  <div class="dev laptop" id="dev">
+    <div class="frame" id="frame"><iframe id="site" src="illustrated/index.html" title="IWA homepage"></iframe></div>
+    <div class="base" id="base"></div>
+  </div>
+  <p class="hint">Scroll and tap inside the screen — cart, search and sizes all work. <a id="full" href="illustrated/index.html" target="_blank" rel="noopener">Open full page</a></p>
+</div>
+<script>
+{
+const M={laptop:{w:1440,h:900,pad:[22,22,26,22]},mobile:{w:390,h:844,pad:[14,14,14,14]}};
+const dev=document.getElementById('dev'),frame=document.getElementById('frame'),ifr=document.getElementById('site'),base=document.getElementById('base'),stage=document.getElementById('stage'),meta=document.getElementById('meta'),full=document.getElementById('full');
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let mode=get('iwa-preview-mode');if(!M[mode])mode=innerWidth<700?'mobile':'laptop';
+let ver=get('iwa-preview-ver');if(ver!=='photos'&&ver!=='illustrated')ver='illustrated';
+function press(attr,val){document.querySelectorAll('['+attr+']').forEach(b=>b.setAttribute('aria-pressed',b.getAttribute(attr)===val))}
+function layout(){
+ const m=M[mode],[pt,pr,pb,pl]=m.pad,fw=m.w+pl+pr,fh=m.h+pt+pb,extra=mode==='laptop'?34:0,side=mode==='laptop'?90:0;
+ ifr.style.width=m.w+'px';ifr.style.height=m.h+'px';frame.style.padding=`${pt}px ${pr}px ${pb}px ${pl}px`;
+ base.style.top=fh+'px';base.hidden=mode!=='laptop';
+ const s=Math.min(1,(stage.clientWidth-24)/(fw+side*2),(stage.clientHeight-70)/(fh+extra));
+ dev.style.width=fw+'px';dev.style.height=(fh+extra)+'px';dev.style.transform=`scale(${s})`;
+ dev.style.margin=`0 ${-(fw*(1-s))}px ${-((fh+extra)*(1-s))}px 0`;
+ meta.textContent=`${m.w} × ${m.h} · ${Math.round(s*100)}%`}
+function fade(fn){dev.classList.add('swap');setTimeout(()=>{fn();layout();requestAnimationFrame(()=>dev.classList.remove('swap'))},180)}
+function setMode(m){if(m===mode)return;mode=m;put('iwa-preview-mode',m);press('data-mode',m);fade(()=>{dev.className='dev '+(m==='mobile'?'phone':'laptop')+' swap'})}
+function setVer(v){if(v===ver)return;ver=v;put('iwa-preview-ver',v);press('data-ver',v);fade(()=>{ifr.src=v+'/index.html';full.href=v+'/index.html'})}
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+document.querySelectorAll('[data-ver]').forEach(b=>b.addEventListener('click',()=>setVer(b.dataset.ver)));
+new ResizeObserver(layout).observe(stage);
+press('data-mode',mode);press('data-ver',ver);ifr.src=ver+'/index.html';full.href=ver+'/index.html';
+dev.className='dev '+(mode==='mobile'?'phone':'laptop');layout();
+}
+</script>
+</body>
+</html>
